@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Нефритовый Дракон — Ресторан китайской кухни в Улан-Удэ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0d0c;
+      --bg-card: #181412;
+      --bg-elevated: #221c19;
+      --accent: #c93b2b;
+      --accent-hover: #e04735;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f5efe6;
+      --text-muted: #b8aa99;
+      --border: rgba(212, 175, 55, 0.22);
+      --radius: 14px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.02em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(15, 13, 12, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 12px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+    .logo small {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+    .logo-mark {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--accent);
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      transition: 0.2s;
+      position: relative;
+    }
+    .cart-btn:hover { border-color: var(--gold); }
+    .cart-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 5px;
+      position: absolute;
+      top: -7px;
+      right: -7px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-outline:hover { background: var(--gold-soft); }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding-top: 76px;
+      background:
+        radial-gradient(circle at 75% 30%, rgba(201, 59, 43, 0.22), transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.12), transparent 45%),
+        linear-gradient(180deg, #0f0d0c 0%, #16110f 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      padding: 56px 0;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(24, 20, 18, 0.8);
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: italic; color: var(--text); }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 30px;
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+    }
+    .stat strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+    }
+    .stat span { font-size: 0.85rem; color: var(--text-muted); }
+
+    .hero-card {
+      background: linear-gradient(145deg, #211915, #14100e);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "龍";
+      position: absolute;
+      right: -10px;
+      bottom: -30px;
+      font-size: 14rem;
+      color: rgba(212, 175, 55, 0.06);
+      font-family: serif;
+      pointer-events: none;
+    }
+    .hero-card .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-bottom: 16px;
+    }
+    .hero-card h3 { font-size: 2rem; margin-bottom: 10px; }
+    .hero-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; }
+    .hero-card-price {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+    .hero-card-price strong { font-size: 1.5rem; color: var(--gold); }
+
+    section { padding: 84px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+    .section-head span {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+    }
+    .section-head h2 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      margin: 10px 0 12px;
+    }
+    .section-head p { color: var(--text-muted); }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .dish-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.25s;
+    }
+    .dish-card:hover { transform: translateY(-4px); border-color: rgba(212, 175, 55, 0.5); }
+    .dish-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .dish-icon {
+      font-size: 2rem; width: 52px; height: 52px; border-radius: 12px;
+      background: var(--bg-elevated); display: grid; place-items: center; flex-shrink: 0;
+    }
+    .dish-cat { font-size: 0.72rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; }
+    .dish-card h3 { font-size: 1.5rem; margin: 4px 0 8px; }
+    .dish-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px; }
+    .dish-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .dish-price { font-size: 1.15rem; font-weight: 700; color: var(--gold); }
+    .dish-weight { font-size: 0.8rem; color: var(--text-muted); margin-left: 6px; font-weight: 400; }
+    .add-btn {
+      padding: 8px 16px; border-radius: 999px; background: var(--accent);
+      color: #fff; font-size: 0.85rem; font-weight: 600; transition: 0.2s;
+    }
+    .add-btn:hover { background: var(--accent-hover); }
+
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 34px; }
+    .panel h3 { font-size: 2rem; margin-bottom: 10px; }
+    .panel > p { color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .form-group { margin-bottom: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: var(--bg-elevated); border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text); font-family: inherit; font-size: 0.95rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+
+    .contact-item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--gold-soft); display: grid; place-items: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .contact-item strong { display: block; margin-bottom: 2px; }
+    .contact-item span { color: var(--text-muted); font-size: 0.92rem; }
+
+    footer { border-top: 1px solid var(--border); padding: 36px 0; text-align: center; color: var(--text-muted); font-size: 0.88rem; }
+
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 200;
+      opacity: 0; pointer-events: none; transition: 0.25s;
+    }
+    .drawer-overlay.open { opacity: 1; pointer-events: all; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%);
+      background: #141110; border-left: 1px solid var(--border); z-index: 201;
+      transform: translateX(100%); transition: 0.3s ease; display: flex; flex-direction: column; padding: 24px;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .drawer-head h3 { font-size: 1.8rem; }
+    .close-btn { font-size: 1.6rem; color: var(--text-muted); padding: 4px 10px; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px 0; }
+    .cart-empty { text-align: center; color: var(--text-muted); padding: 48px 0; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .cart-item-info strong { display: block; font-size: 0.95rem; }
+    .cart-item-info span { font-size: 0.85rem; color: var(--gold); }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; background: var(--bg-elevated); border-radius: 999px; padding: 4px 8px; }
+    .qty-ctrl button { width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,0.08); }
+    .drawer-footer { border-top: 1px solid var(--border); padding-top: 16px; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .mode-btn { padding: 8px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
+    .mode-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); font-weight: 600; }
+    .total-row { display: flex; justify-content: space-between; font-size: 0.92rem; color: var(--text-muted); margin-bottom: 6px; }
+    .total-row.grand { font-size: 1.15rem; font-weight: 700; color: var(--text); margin: 10px 0 14px; }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #1f1a17; border: 1px solid var(--gold); color: var(--text);
+      padding: 12px 22px; border-radius: 999px; font-size: 0.9rem; z-index: 300;
+      opacity: 0; transition: 0.25s; box-shadow: var(--shadow);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .split-grid { grid-template-columns: 1fr; }
+      .nav-links, .nav-actions .btn-primary { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo">
+        <div class="logo-mark">龍</div>
+        <div>Нефритовый Дракон<small>УЛАН-УДЭ</small></div>
+      </a>
+      <nav class="nav-links">
+        <a href="#menu">Меню</a>
+        <a href="#booking">Бронирование</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="toggleCart(true)" aria-label="Корзина">
+          🛍️ <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <a href="#booking" class="btn-primary">Забронировать</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">Аутентичная китайская кухня • Улан-Удэ</div>
+          <h1>Подлинный вкус Китая <em>в сердце</em> Улан-Удэ</h1>
+          <p>Традиционные рецепты Пекина и Сычуани в исполнении шеф-повара из Китая. Отборные специи, живой огонь вока, уютная атмосфера для ваших встреч и быстрая доставка по всему городу.</p>
+          <div class="hero-btns">
+            <a href="#menu" class="btn-primary">Смотреть меню →</a>
+            <a href="#booking" class="btn-outline">Забронировать столик</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>45 мин</strong><span>Средняя доставка</span></div>
+            <div class="stat"><strong>60+ блюд</strong><span>В основном меню</span></div>
+            <div class="stat"><strong>4.9 ★</strong><span>Оценка гостей</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="tag">Хит шеф-повара</div>
+          <h3>Утка по-пекински</h3>
+          <p>Целая утка, запечённая до хрустящей карамельной корочки. Подаётся с тонкими блинчиками, свежим огурцом, луком-пореем и соусом хойсин.</p>
+          <div class="hero-card-price">
+            <strong>2 490 ₽</strong>
+            <button class="add-btn" onclick="addToCart(1)">В корзину</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <span>Наше меню</span>
+          <h2>Классика и авторские блюда</h2>
+          <p>Выберите категорию и добавьте любимые позиции в корзину для доставки или самовывоза.</p>
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-cat="all">Все блюда</button>
+          <button class="filter-btn" data-cat="hot">Горячее</button>
+          <button class="filter-btn" data-cat="wok">Вок и лапша</button>
+          <button class="filter-btn" data-cat="dimsum">Димсамы и закуски</button>
+          <button class="filter-btn" data-cat="soup">Супы</button>
+        </div>
+        <div class="menu-grid" id="menu-grid"></div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="container split-grid">
+        <div class="panel">
+          <h3>Бронирование столика</h3>
+          <p>Забронируйте столик для ужина с семьёй, деловой встречи или праздника. Подтвердим бронь за 10 минут.</p>
+          <form onsubmit="submitBooking(event)">
+            <div class="form-row">
+              <div class="form-group"><label>Ваше имя</label><input type="text" required placeholder="Александр"></div>
+              <div class="form-group"><label>Телефон</label><input type="tel" required placeholder="+7 (902) 123-45-67"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Дата</label><input type="date" required></div>
+              <div class="form-group">
+                <label>Время</label>
+                <select required>
+                  <option>12:00</option><option>14:00</option><option>18:00</option>
+                  <option selected>19:30</option><option>21:00</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Количество гостей</label>
+              <select>
+                <option>2 гостя</option><option>4 гостя</option><option>6 гостей</option>
+                <option>VIP-комната (до 12 гостей)</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Пожелания</label><textarea rows="2" placeholder="Столик у окна, детский стульчик..."></textarea></div>
+            <button type="submit" class="btn-primary" style="width:100%;">Забронировать</button>
+          </form>
+        </div>
+
+        <div class="panel" id="contacts">
+          <h3>Контакты и доставка</h3>
+          <p>Работаем ежедневно без выходных. Бесплатная доставка при заказе от 1 500 ₽.</p>
+          <div class="contact-item"><div class="contact-icon">📍</div><div><strong>Адрес в Улан-Удэ</strong><span>ул. Ленина, 32А (рядом с площадью Советов)</span></div></div>
+          <div class="contact-item"><div class="contact-icon">📞</div><div><strong>Телефон</strong><span>+7 (3012) 55-44-33</span></div></div>
+          <div class="contact-item"><div class="contact-icon">🕐</div><div><strong>Режим работы</strong><span>Ежедневно с 11:00 до 23:00 (доставка до 22:30)</span></div></div>
+          <div class="contact-item"><div class="contact-icon">🚗</div><div><strong>Условия доставки</strong><span>До 1 500 ₽ — 250 ₽, от 1 500 ₽ — бесплатно</span></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Ресторан «Нефритовый Дракон», Улан-Удэ. Все права защищены.</div>
+  </footer>
+
+  <div class="drawer-overlay" id="overlay" onclick="toggleCart(false)"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head"><h3>Ваш заказ</h3><button class="close-btn" onclick="toggleCart(false)">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="drawer-footer">
+      <div class="mode-switch">
+        <button class="mode-btn active" id="mode-delivery" onclick="setMode('delivery')">Доставка</button>
+        <button class="mode-btn" id="mode-pickup" onclick="setMode('pickup')">Самовывоз</button>
+      </div>
+      <div class="total-row"><span>Сумма блюд</span><span id="subtotal">0 ₽</span></div>
+      <div class="total-row"><span>Доставка</span><span id="delivery-fee">0 ₽</span></div>
+      <div class="total-row grand"><span>Итого</span><span id="total-sum">0 ₽</span></div>
+      <button class="btn-primary" style="width:100%;" onclick="checkout()">Оформить заказ</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const dishes = [
+      { id: 1, name: "Утка по-пекински", cat: "hot", price: 2490, weight: "1200 г", icon: "🦆", desc: "Целая утка с блинчиками, свежими овощами и фирменным соусом хойсин." },
+      { id: 2, name: "Свинина в кисло-сладком соусе", cat: "hot", price: 540, weight: "320 г", icon: "🥩", desc: "Хрустящие кусочки свинины с ананасом, болгарским перцем и кунжутом." },
+      { id: 3, name: "Говядина по-сычуаньски", cat: "hot", price: 620, weight: "300 г", icon: "🌶️", desc: "Острое блюдо в ароматном соусе с перцем чили, имбирём и зелёным луком." },
+      { id: 4, name: "Лапша удон с курицей", cat: "wok", price: 420, weight: "350 г", icon: "🍜", desc: "Пшеничная лапша, обжаренная в воке с куриным филе, овощами и соусом терияки." },
+      { id: 5, name: "Жареный рис с креветками", cat: "wok", price: 490, weight: "330 г", icon: "🍤", desc: "Рассыпчатый рис с тигровыми креветками, яйцом, горошком и соевым соусом." },
+      { id: 6, name: "Димсамы со свининой", cat: "dimsum", price: 390, weight: "6 шт", icon: "🥟", desc: "Тонкое паровое тесто с сочной начинкой и имбирно-соевым соусом." },
+      { id: 7, name: "Битые огурцы", cat: "dimsum", price: 290, weight: "220 г", icon: "🥒", desc: "Хрустящие огурцы в заправке из чеснока, рисового уксуса и кунжутного масла." },
+      { id: 8, name: "Суп Том Ям по-азиатски", cat: "soup", price: 520, weight: "400 мл", icon: "🍲", desc: "Пряный суп с креветками, грибами шиитаке, лемонграссом и рисом." },
+      { id: 9, name: "Кисло-острый суп", cat: "soup", price: 380, weight: "380 мл", icon: "🥣", desc: "Традиционный китайский суп с тофу, древесными грибами и яйцом." }
+    ];
+    let cart = {}, mode = "delivery", currentCat = "all";
+    const menuGrid = document.getElementById("menu-grid");
+    const catNames = { hot: "Горячее", wok: "Вок и лапша", dimsum: "Димсамы и закуски", soup: "Супы" };
+
+    function renderMenu() {
+      const filtered = currentCat === "all" ? dishes : dishes.filter(d => d.cat === currentCat);
+      menuGrid.innerHTML = filtered.map(d => `
+        <article class="dish-card">
+          <div>
+            <div class="dish-top"><div><div class="dish-cat">${catNames[d.cat]}</div><h3>${d.name}</h3></div><div class="dish-icon">${d.icon}</div></div>
+            <p>${d.desc}</p>
+          </div>
+          <div class="dish-footer">
+            <div class="dish-price">${d.price.toLocaleString("ru-RU")} ₽ <span class="dish-weight">${d.weight}</span></div>
+            <button class="add-btn" onclick="addToCart(${d.id})">В корзину</button>
+          </div>
+        </article>
+      `).join("");
+    }
+    document.getElementById("filters").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("filter-btn")) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      currentCat = e.target.dataset.cat;
+      renderMenu();
+    });
+    function addToCart(id) { cart[id] = (cart[id] || 0) + 1; updateCart(); showToast(`Добавлено: ${dishes.find(d => d.id === id).name}`); }
+    function changeQty(id, delta) { cart[id] = (cart[id] || 0) + delta; if (cart[id] <= 0) delete cart[id]; updateCart(); }
+    function setMode(newMode) { mode = newMode; document.getElementById("mode-delivery").classList.toggle("active", mode === "delivery"); document.getElementById("mode-pickup").classList.toggle("active", mode === "pickup"); updateCart(); }
+    function updateCart() {
+      const ids = Object.keys(cart).map(Number);
+      document.getElementById("cart-count").textContent = ids.reduce((s, id) => s + cart[id], 0);
+      const container = document.getElementById("cart-items");
+      if (!ids.length) {
+        container.innerHTML = `<div class="cart-empty">Корзина пока пуста.<br>Добавьте блюда из меню.</div>`;
+      } else {
+        container.innerHTML = ids.map(id => {
+          const d = dishes.find(x => x.id === id);
+          return `<div class="cart-item"><div class="cart-item-info"><strong>${d.name}</strong><span>${(d.price * cart[id]).toLocaleString("ru-RU")} ₽</span></div><div class="qty-ctrl"><button onclick="changeQty(${id}, -1)">−</button><span>${cart[id]}</span><button onclick="changeQty(${id}, 1)">+</button></div></div>`;
+        }).join("");
+      }
+      const subtotal = ids.reduce((s, id) => s + dishes.find(x => x.id === id).price * cart[id], 0);
+      const delivery = (mode === "delivery" && subtotal > 0 && subtotal < 1500) ? 250 : 0;
+      document.getElementById("subtotal").textContent = subtotal.toLocaleString("ru-RU") + " ₽";
+      document.getElementById("delivery-fee").textContent = delivery === 0 ? "Бесплатно" : delivery + " ₽";
+      document.getElementById("total-sum").textContent = (subtotal + delivery).toLocaleString("ru-RU") + " ₽";
+    }
+    function toggleCart(open) { document.getElementById("overlay").classList.toggle("open", open); document.getElementById("drawer").classList.toggle("open", open); }
+    function checkout() {
+      if (!Object.keys(cart).length) { showToast("Сначала добавьте блюда в корзину"); return; }
+      cart = {}; updateCart(); toggleCart(false); showToast("Заказ принят! Ожидайте звонка администратора.");
+    }
+    function submitBooking(e) { e.preventDefault(); e.target.reset(); showToast("Столик забронирован! Мы скоро перезвоним для подтверждения."); }
+    function showToast(msg) {
+      const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+      clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+    renderMenu(); updateCart();
+  </script>
+</body>
+</html>
